@@ -106,7 +106,7 @@ export default function Dashboard() {
       <Row gutter={[16, 16]}>
         {stats.map((s) => (
           <Col xs={24} sm={12} lg={6} key={s.title}>
-            <Card hoverable className="card-3d" style={{ borderRadius: 12 }} bodyStyle={{ padding: 22 }}>
+            <Card hoverable className="card-3d" style={{ borderRadius: 12 }} styles={{ body: { padding: 22 } }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
                 <div>
                   <Typography.Text style={{ color: '#6b82ab', fontSize: 13 }}>{s.title}</Typography.Text>
@@ -155,7 +155,7 @@ export default function Dashboard() {
       <Row gutter={[16, 16]} style={{ marginTop: 16 }}>
         <Col xs={24} lg={16}>
           <Card title={<span style={{ color: '#e8edf5', fontWeight: 600 }}>近 7 日访问趋势</span>}
-            className="card-3d" bodyStyle={{ padding: '12px 16px 16px' }}>
+            className="card-3d" styles={{ body: { padding: '12px 16px 16px' } }}>
             <MiniBarChart dates={visits.dates} values={visits.values} color={cssVars.primary} />
             <Divider style={{ margin: '14px 0', borderColor: 'rgba(59,130,246,0.1)' }} />
             <Row gutter={24}>
@@ -186,7 +186,7 @@ export default function Dashboard() {
 
         <Col xs={24} lg={8}>
           <Card title={<Space><BellOutlined style={{ color: '#f59e0b' }} /><span style={{ color: '#e8edf5', fontWeight: 600 }}>最新动态</span></Space>}
-            className="card-3d" bodyStyle={{ padding: '0 0 8px' }}>
+            className="card-3d" styles={{ body: { padding: '0 0 8px' } }}>
             <List
               dataSource={activities.slice(0, 5)}
               renderItem={(item) => (
@@ -228,7 +228,7 @@ export default function Dashboard() {
       <Row gutter={[16, 16]} style={{ marginTop: 16 }}>
         <Col xs={24} lg={16}>
           <Card title={<span style={{ color: '#e8edf5', fontWeight: 600 }}>活动记录</span>}
-            className="card-3d" bodyStyle={{ padding: 0 }}>
+            className="card-3d" styles={{ body: { padding: 0 } }}>
             <Table columns={columns} dataSource={activities} rowKey="id"
               pagination={{ pageSize: 5, size: 'small' }} size="small" />
           </Card>
@@ -236,7 +236,7 @@ export default function Dashboard() {
 
         <Col xs={24} lg={8}>
           <Card title={<span style={{ color: '#e8edf5', fontWeight: 600 }}>系统状态</span>}
-            className="card-3d" bodyStyle={{ paddingTop: 8 }}>
+            className="card-3d" styles={{ body: { paddingTop: 8 } }}>
             <Space direction="vertical" style={{ width: '100%' }} size="large">
               {[
                 { label: 'CPU 使用率', value: 42, color: '#3b82f6' },
