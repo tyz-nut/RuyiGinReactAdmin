@@ -30,8 +30,8 @@ export default function MainLayout() {
   const location = useLocation()
 
   return (
-    <Layout style={{ width: '100vw', height: '100vh', overflow: 'hidden', position: 'relative' }}>
-      {/* ===== 左侧深色侧栏 ===== */}
+    <Layout style={{ width: '100vw', height: '100vh', overflow: 'hidden' }}>
+      {/* ===== 左侧固定宽度 · 玻璃侧边栏 ===== */}
       <Sider
         collapsible
         collapsed={collapsed}
@@ -42,10 +42,10 @@ export default function MainLayout() {
         style={{
           height: '100vh',
           overflow: 'hidden',
-          borderRight: '1px solid rgba(59,130,246,0.1)',
-          zIndex: 2,
+          boxShadow:
+            '2px 0 12px rgba(10, 31, 68, 0.10),' +
+            '8px 0 32px rgba(10, 31, 68, 0.04)',
         }}
-        trigger={null}
       >
         {/* Logo 区 */}
         <div
@@ -57,35 +57,30 @@ export default function MainLayout() {
             padding: collapsed ? '0 0 0 18px' : '0 16px',
             overflow: 'hidden',
             whiteSpace: 'nowrap',
-            borderBottom: '1px solid rgba(59,130,246,0.1)',
+            background: 'rgba(0,0,0,0.15)',
+            borderBottom: '1px solid rgba(201, 150, 43, 0.08)',
           }}
         >
           <div
             style={{
-              width: 32,
-              height: 32,
-              borderRadius: 10,
-              background: `linear-gradient(135deg, #3b82f6, #6366f1)`,
+              width: 28,
+              height: 28,
+              borderRadius: '50%',
+              background: 'linear-gradient(135deg, #c9962b, #ecc94b)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              fontSize: 18,
-              color: '#fff',
+              fontSize: 16,
+              color: '#0a1f44',
               fontWeight: 700,
               flexShrink: 0,
-              boxShadow: '0 2px 12px rgba(59,130,246,0.4)',
+              boxShadow: '0 0 8px rgba(201, 150, 43, 0.35)',
             }}
           >
             如
           </div>
           {!collapsed && (
-            <span style={{
-              color: '#e8edf5',
-              fontSize: 15,
-              fontWeight: 600,
-              letterSpacing: 1,
-              transition: 'opacity 0.3s',
-            }}>
+            <span style={{ color: '#fff', fontSize: 15, fontWeight: 600, letterSpacing: 1 }}>
               如意管理后台
             </span>
           )}
@@ -97,37 +92,12 @@ export default function MainLayout() {
           selectedKeys={[location.pathname]}
           items={menuItems}
           onClick={({ key }) => navigate(key)}
-          style={{ borderRight: 0, paddingTop: 6 }}
+          style={{ borderRight: 0, paddingTop: 4 }}
         />
-
-        {/* 折叠触发器 */}
-        <div
-          onClick={() => setCollapsed(!collapsed)}
-          style={{
-            position: 'absolute',
-            bottom: 16,
-            left: '50%',
-            transform: 'translateX(-50%)',
-            width: 32,
-            height: 32,
-            borderRadius: '50%',
-            background: 'rgba(59,130,246,0.15)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            cursor: 'pointer',
-            color: '#8b9dc9',
-            fontSize: 14,
-            transition: 'all 0.3s',
-            border: '1px solid rgba(59,130,246,0.2)',
-          }}
-        >
-          {collapsed ? '→' : '←'}
-        </div>
       </Sider>
 
-      <Layout style={{ zIndex: 1 }}>
-        {/* ===== 顶部固定 ===== */}
+      <Layout>
+        {/* ===== 顶部固定高度 · 玻璃顶栏 ===== */}
         <Header
           style={{
             height: 56,
@@ -137,44 +107,30 @@ export default function MainLayout() {
             alignItems: 'center',
             justifyContent: 'space-between',
             flexShrink: 0,
-            background: cssVars.bgDark,
-            borderBottom: '1px solid rgba(59,130,246,0.1)',
+            boxShadow:
+              '0 2px 8px rgba(10, 31, 68, 0.08),' +
+              '0 4px 16px rgba(10, 31, 68, 0.04)',
           }}
         >
+          {/* 左侧: 标题 */}
           <Space size="large">
-            <Typography.Text style={{ color: '#6b82ab', fontSize: 13 }}>
+            <Typography.Text style={{ color: '#a8c4ec', fontSize: 13 }}>
               {new Date().toLocaleDateString('zh-CN', {
                 year: 'numeric',
                 month: 'long',
                 day: 'numeric',
-                weekday: 'short',
               })}
             </Typography.Text>
-            <Typography.Text style={{ color: '#8b9dc9', fontSize: 13 }}>
+            <Typography.Text style={{ color: '#a8c4ec', fontSize: 13 }}>
               欢迎回来，见龙
             </Typography.Text>
           </Space>
 
+          {/* 右侧: 操作区 */}
           <Space size="middle">
-            <div style={{
-              width: 32, height: 32, borderRadius: 8,
-              background: 'rgba(59,130,246,0.1)',
-              display: 'flex', alignItems: 'center', justifyContent: 'center',
-              cursor: 'pointer', transition: 'all 0.2s',
-              border: '1px solid rgba(59,130,246,0.15)',
-            }}>
-              <SearchOutlined style={{ color: '#8b9dc9', fontSize: 14 }} />
-            </div>
-            <Badge count={5} size="small" offset={[-2, 2]}>
-              <div style={{
-                width: 32, height: 32, borderRadius: 8,
-                background: 'rgba(245,158,11,0.1)',
-                display: 'flex', alignItems: 'center', justifyContent: 'center',
-                cursor: 'pointer', transition: 'all 0.2s',
-                border: '1px solid rgba(245,158,11,0.15)',
-              }}>
-                <BellOutlined style={{ color: '#f59e0b', fontSize: 14 }} />
-              </div>
+            <SearchOutlined style={{ color: '#a8c4ec', fontSize: 16, cursor: 'pointer' }} />
+            <Badge count={5} offset={[-2, 2]}>
+              <BellOutlined style={{ color: '#a8c4ec', fontSize: 16, cursor: 'pointer' }} />
             </Badge>
             <Dropdown
               menu={{
@@ -187,33 +143,26 @@ export default function MainLayout() {
             >
               <Space style={{ cursor: 'pointer' }}>
                 <Avatar
-                  size={30}
-                  style={{
-                    background: `linear-gradient(135deg, #3b82f6, #6366f1)`,
-                    color: '#fff',
-                    fontWeight: 600,
-                    boxShadow: '0 2px 8px rgba(59,130,246,0.3)',
-                  }}
+                  size={28}
+                  style={{ background: '#c9962b', color: '#0a1f44', fontWeight: 600 }}
                 >
                   见
                 </Avatar>
-                <Typography.Text style={{ color: '#c8d6e5', fontSize: 13 }}>见龙</Typography.Text>
+                <Typography.Text style={{ color: '#fff', fontSize: 13 }}>见龙</Typography.Text>
               </Space>
             </Dropdown>
           </Space>
         </Header>
 
-        {/* 国风金线呼吸 */}
+        {/* 国风金线 */}
         <div className="ruoyi-gold-line" />
 
-        {/* ===== 内容区 ===== */}
+        {/* ===== 内容区: 自适应 + 滚动 + 背景透明透出网格 ===== */}
         <Content
           style={{
             flex: 1,
             overflow: 'auto',
             background: 'transparent',
-            position: 'relative',
-            zIndex: 1,
           }}
         >
           <Outlet />

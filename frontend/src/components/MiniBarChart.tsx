@@ -1,5 +1,4 @@
-import { useState } from 'react'
-import { cssVars } from '@/styles/theme'
+import { useEffect, useState, useRef } from 'react'
 
 interface Props {
   dates: string[]
@@ -9,12 +8,26 @@ interface Props {
 
 export default function MiniBarChart({ dates, values, color = '#3b82f6' }: Props) {
   const [hover, setHover] = useState<number | null>(null)
+  const [entered, setEntered] = useState(false)
+  const mounted = useRef(false)
   const max = Math.max(...values) * 1.15
+
+  useEffect(() => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (prefersReduced) {
+      setEntered(true)
+      return
+    }
+    const timer = setTimeout(() => setEntered(true), 200)
+    mounted.current = true
+    return () => { clearTimeout(timer); mounted.current = false }
+  }, [])
 
   return (
     <div style={{ display: 'flex', alignItems: 'flex-end', gap: 10, height: 200, padding: '8px 4px 0' }}>
       {values.map((v, i) => {
-        const h = (v / max) * 100
+        const targetH = (v / max) * 100
+        const h = entered ? targetH : 0
         return (
           <div
             key={i}
@@ -45,7 +58,7 @@ export default function MiniBarChart({ dates, values, color = '#3b82f6' }: Props
             >
               {v}
             </div>
-            {/* Bar */}
+            {/* Bar — with bounce entrance */}
             <div
               style={{
                 width: '70%',
@@ -56,7 +69,10 @@ export default function MiniBarChart({ dates, values, color = '#3b82f6' }: Props
                   hover === i
                     ? `linear-gradient(180deg, ${color}, #6366f1)`
                     : `linear-gradient(180deg, ${color}aa, ${color}55)`,
-                transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
+                transition:
+                  entered
+                    ? `height 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) ${i * 0.06}s, background 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease`
+                    : 'none',
                 transform: hover === i ? 'scaleY(1.04)' : 'none',
                 boxShadow:
                   hover === i
