@@ -41,8 +41,8 @@ body::after {
   z-index: 0;
   pointer-events: none;
   background-image:
-    linear-gradient(rgba(59,130,246,0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(59,130,246,0.03) 1px, transparent 1px);
+    linear-gradient(rgba(59,130,246,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(59,130,246,0.06) 1px, transparent 1px);
   background-size: 60px 60px;
   animation: gridShift 20s linear infinite;
 }
@@ -92,9 +92,11 @@ body::after {
 
 /* === 国风金线呼吸 === */
 .ruoyi-gold-line {
+  width: 100%;
+  flex-shrink: 0;
   height: 2px;
   background: linear-gradient(90deg, transparent, #c9962b 20%, #f0d060 50%, #c9962b 80%, transparent);
-  animation: goldPulse 4s ease-in-out infinite;
+  animation: goldPulse 3s ease-in-out infinite;
 }
 
 @keyframes goldPulse {

@@ -22,7 +22,7 @@ export default function MainLayout({ config, menuItems, slots }: Props) {
   const menus = generateMenuItems(menuItems)
 
   return (
-    <Layout style={{ width: '100vw', height: '100vh', overflow: 'hidden' }}>
+    <Layout style={{ width: '100vw', height: '100vh', overflow: 'hidden', background: 'transparent' }}>
       <Sider
         collapsible collapsed={collapsed}
         trigger={null}
@@ -87,7 +87,7 @@ export default function MainLayout({ config, menuItems, slots }: Props) {
         </div>
       </Sider>
 
-      <Layout style={{ zIndex: 1 }}>
+      <Layout style={{ zIndex: 1, background: 'transparent' }}>
         <Header style={{
           height: config.headerHeight, lineHeight: `${config.headerHeight}px`,
           padding: '0 20px', display: 'flex', alignItems: 'center',
@@ -101,7 +101,7 @@ export default function MainLayout({ config, menuItems, slots }: Props) {
           <div>{slots?.headerRight}</div>
         </Header>
 
-        <div className="ruoyi-gold-line" />
+        <div className="ruoyi-gold-line" style={{ flexShrink: 0 }} />
 
         <Content style={{ flex: 1, overflow: 'auto', background: 'transparent', position: 'relative', zIndex: 1 }}>
           <Outlet />
