@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useCallback } from 'react'
 
 interface Particle {
   x: number
@@ -10,110 +10,110 @@ interface Particle {
   alphaDir: number
 }
 
-/**
- * 科技粒子背景 — 深蓝画布上漂动的微光粒子
- */
 export default function ParticleBackground() {
   const canvasRef = useRef<HTMLCanvasElement>(null)
+  const rafRef = useRef<number>(0)
 
-  useEffect(() => {
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (prefersReduced) return
-
+  const initAndAnimate = useCallback(() => {
     const canvas = canvasRef.current
     if (!canvas) return
 
     const ctx = canvas.getContext('2d')
     if (!ctx) return
 
-    let w = (canvas.width = window.innerWidth)
-    let h = (canvas.height = window.innerHeight)
-    let particles: Particle[] = []
+    // 确保 canvas 尺寸
+    const resize = () => {
+      canvas.width = window.innerWidth
+      canvas.height = window.innerHeight
+    }
+    resize()
+    window.addEventListener('resize', resize)
+
+    const particles: Particle[] = []
     const maxParticles = 40
 
-    const initParticles = () => {
-      particles = []
-      for (let i = 0; i < maxParticles; i++) {
-        particles.push({
-          x: Math.random() * w,
-          y: Math.random() * h,
-          vx: (Math.random() - 0.5) * 0.3,
-          vy: (Math.random() - 0.5) * 0.3,
-          r: Math.random() * 2 + 0.5,
-          alpha: Math.random() * 0.4 + 0.1,
-          alphaDir: Math.random() > 0.5 ? 0.002 : -0.002,
-        })
-      }
-    }
-
-    const handleResize = () => {
-      w = canvas.width = window.innerWidth
-      h = canvas.height = window.innerHeight
+    for (let i = 0; i < maxParticles; i++) {
+      particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        vx: (Math.random() - 0.5) * 0.4,
+        vy: (Math.random() - 0.5) * 0.4,
+        r: Math.random() * 2 + 0.5,
+        alpha: Math.random() * 0.4 + 0.15,
+        alphaDir: Math.random() > 0.5 ? 0.003 : -0.003,
+      })
     }
 
     const animate = () => {
-      ctx.clearRect(0, 0, w, h)
+      ctx.clearRect(0, 0, canvas.width, canvas.height)
 
-      particles.forEach((p) => {
+      // 绘制粒子
+      for (const p of particles) {
         p.x += p.vx
         p.y += p.vy
         p.alpha += p.alphaDir
 
-        if (p.alpha > 0.5 || p.alpha < 0.05) p.alphaDir *= -1
-        if (p.x < 0) p.x = w
-        if (p.x > w) p.x = 0
-        if (p.y < 0) p.y = h
-        if (p.y > h) p.y = 0
+        if (p.alpha > 0.6 || p.alpha < 0.08) p.alphaDir *= -1
+        if (p.x < -10) p.x = canvas.width + 10
+        if (p.x > canvas.width + 10) p.x = -10
+        if (p.y < -10) p.y = canvas.height + 10
+        if (p.y > canvas.height + 10) p.y = -10
 
+        // 粒子光点
         ctx.beginPath()
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2)
         ctx.fillStyle = `rgba(59,130,246,${p.alpha})`
         ctx.fill()
 
-        // Subtle glow
+        // 粒子辉光
         ctx.beginPath()
-        ctx.arc(p.x, p.y, p.r * 2.5, 0, Math.PI * 2)
-        ctx.fillStyle = `rgba(59,130,246,${p.alpha * 0.15})`
+        ctx.arc(p.x, p.y, p.r * 3, 0, Math.PI * 2)
+        ctx.fillStyle = `rgba(59,130,246,${p.alpha * 0.1})`
         ctx.fill()
-      })
+      }
 
-      // Draw connections for nearby particles
+      // 连线
       for (let i = 0; i < particles.length; i++) {
         for (let j = i + 1; j < particles.length; j++) {
           const dx = particles[i].x - particles[j].x
           const dy = particles[i].y - particles[j].y
           const dist = Math.sqrt(dx * dx + dy * dy)
-          if (dist < 120) {
+          if (dist < 140) {
             ctx.beginPath()
             ctx.moveTo(particles[i].x, particles[i].y)
             ctx.lineTo(particles[j].x, particles[j].y)
-            ctx.strokeStyle = `rgba(59,130,246,${0.06 * (1 - dist / 120)})`
+            ctx.strokeStyle = `rgba(59,130,246,${0.06 * (1 - dist / 140)})`
             ctx.lineWidth = 0.5
             ctx.stroke()
           }
         }
       }
 
-      requestAnimationFrame(animate)
+      rafRef.current = requestAnimationFrame(animate)
     }
 
-    initParticles()
-    window.addEventListener('resize', handleResize)
-    const raf = requestAnimationFrame(animate)
+    rafRef.current = requestAnimationFrame(animate)
 
     return () => {
-      window.removeEventListener('resize', handleResize)
-      cancelAnimationFrame(raf)
+      window.removeEventListener('resize', resize)
+      cancelAnimationFrame(rafRef.current)
     }
   }, [])
+
+  useEffect(() => {
+    const cleanup = initAndAnimate()
+    return () => { cleanup?.() }
+  }, [initAndAnimate])
 
   return (
     <canvas
       ref={canvasRef}
-      id="particle-canvas"
       style={{
         position: 'fixed',
-        inset: 0,
+        top: 0,
+        left: 0,
+        width: '100vw',
+        height: '100vh',
         zIndex: 0,
         pointerEvents: 'none',
       }}
