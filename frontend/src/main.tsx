@@ -4,9 +4,9 @@ import { BrowserRouter } from 'react-router-dom'
 import { ConfigProvider, App as AntdApp } from 'antd'
 import zhCN from 'antd/locale/zh_CN'
 import App from './App'
-import { ruoyiTheme } from './styles/theme'
-import ParticleBackground from './components/ParticleBackground'
-import './styles/global.css'
+import { ruoyiTheme } from '@/config/theme'
+import { ParticleBackground } from '@/components'
+import '@/styles/global.css'
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
