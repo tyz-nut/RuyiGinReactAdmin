@@ -107,5 +107,16 @@ export default function ParticleBackground() {
     }
   }, [])
 
-  return <canvas ref={canvasRef} id="particle-canvas" />
+  return (
+    <canvas
+      ref={canvasRef}
+      id="particle-canvas"
+      style={{
+        position: 'fixed',
+        inset: 0,
+        zIndex: 0,
+        pointerEvents: 'none',
+      }}
+    />
+  )
 }
